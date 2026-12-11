@@ -527,7 +527,8 @@ class Game:
         self.hud_font = GameFont(20)
         self.scenery = WinterSky()
         self.world = pygame.Surface((W, H)).convert()
-        self.final_scene = pygame.Surface((W, 409)).convert()
+        self.final_scene = pygame.Surface((760, 428)).convert()
+        self.final_scene_rect = self.final_scene.get_rect(midtop=(W // 2, 0))
         self.bank = json.loads((BASE / "questions.json").read_text(encoding="utf-8"))
         self.start_button = pygame.Rect(369, 334, 222, 53)
         self.restart_button = pygame.Rect(683, 446, 222, 53)
@@ -674,7 +675,7 @@ class Game:
         _, mid, _ = self.fonts
         scene_ratio = self.final_scene.get_height() / H
         gnome = self.player.rect.move(-self.cam, 0)
-        anchor_x = gnome.centerx
+        anchor_x = self.final_scene_rect.x + round(gnome.centerx * scene_ratio)
         anchor_y = round((gnome.top - 30) * scene_ratio)
         rect = pygame.Rect(0, anchor_y - 91, 318, 72)
         rect.centerx = anchor_x - 42
@@ -733,7 +734,7 @@ class Game:
             if finale:
                 surf.fill((30, 61, 73))
                 pygame.transform.smoothscale(world, self.final_scene.get_size(), self.final_scene)
-                surf.blit(self.final_scene, (0, 0))
+                surf.blit(self.final_scene, self.final_scene_rect)
             else:
                 surf.blit(world, (0, 0))
             self.draw_hud(surf)
