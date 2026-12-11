@@ -22,7 +22,7 @@ LIGHTS = [RED, GOLD, (60, 160, 255), (240, 80, 220), (80, 255, 140)]
 
 
 def load_image(name, size):
-    """gnome.png, gift.png, cookie.png, cane.png, tree.png (если файла нет, рисуем сами)."""
+    """avelacnel gnome.png, gift.png, cookie.png, cane.png, tree.png."""
     path = BASE / "assets" / name
     if path.exists():
         return pygame.transform.smoothscale(pygame.image.load(str(path)).convert_alpha(), size)
@@ -30,7 +30,7 @@ def load_image(name, size):
 
 
 def play(name):
-    """Звуки: jump.wav, collect.wav, right.wav, wrong.wav."""
+    """Надо добавить потом звуки: jump.wav, collect.wav, right.wav, wrong.wav."""
     path = BASE / "assets" / name
     if pygame.mixer.get_init() and path.exists():
         pygame.mixer.Sound(str(path)).play()
