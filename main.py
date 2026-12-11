@@ -21,7 +21,6 @@ GOLD, SKIN = (255, 210, 60), (255, 215, 180)
 LIGHTS = [RED, GOLD, (60, 160, 255), (240, 80, 220), (80, 255, 140)]
 
 
-# --- Свои ресурсы: положите файлы в папку assets/ рядом с main.py ---
 def load_image(name, size):
     """gnome.png, gift.png, cookie.png, cane.png, tree.png (если файла нет, рисуем сами)."""
     path = BASE / "assets" / name
@@ -38,8 +37,6 @@ def play(name):
 
 
 class GameFont:
-    """Подставляет системный шрифт для символов, которых нет в Janda."""
-
     def __init__(self, size):
         self.fallback = pygame.font.SysFont("segoeui,arial,dejavusans", size, bold=True)
         try:
@@ -666,11 +663,11 @@ class Game:
         panel(surf, (216, 87, 528, 354), radius=29)
         star(surf, (480, 152), 17, (198, 140, 63))
         text(surf, "Новогодний гномик", big, DARK, center=(480, 206))
-        caption(surf, "Помоги гномику успеть на церемонию зажжения ёлочки!",
+        caption(surf, "Помоги гномику успеть на церемонию зажжения ёлки!",
                 mid, pygame.Rect(263, 226, 434, 67))
         text(surf, "Собери 10 сладостей и поймай звезду.", small, MUTED, center=(480, 315))
         button(surf, self.start_button, "Старт", mid)
-        text(surf, "Бег — стрелки или A/D  •  Прыжок — пробел или W",
+        text(surf, "Бег - стрелки или A/D, прыжок - пробел или W",
              small, MUTED, center=(480, 413))
 
     def draw_bubble(self, surf, message):
@@ -699,11 +696,11 @@ class Game:
         title = (f"Правильных ответов {self.score} из {QUESTION_COUNT}"
                  f"  •  Нужно минимум {WIN_SCORE}")
         text(surf, title, mid, DARK, topleft=(43, 436))
-        reason = ("Ты набрал нужное число правильных ответов, и огни на ёлке зажглись."
-                  if won else "Правильных ответов оказалось меньше шести, и ёлка сгорела.")
+        reason = ("Круто, ты набрал нужное число правильных ответов и огни на ёлке зажглись!!"
+                  if won else "О нэээт, правильных ответов оказалось меньше шести, и ёлка СГОРЕЛА((")
         for i, line in enumerate(wrap(reason, small, 605)):
             text(surf, line, small, MUTED, topleft=(44, 472 + i * 19))
-        button(surf, self.restart_button, "Сыграть снова (R)", small)
+        button(surf, self.restart_button, "Начать заново (R)", small)
 
     def draw(self):
         surf, world = self.screen, self.world
@@ -744,7 +741,7 @@ class Game:
             if self.state == "play" and self.question_star is not None:
                 panel(surf, (312, 25, 336, 49), radius=14)
                 direction = "справа" if self.question_star.centerx > self.player.rect.centerx else "слева"
-                text(surf, f"Звезда {direction}  •  Прыгни к ней", self.fonts[2], DARK, center=(480, 49))
+                text(surf, f"Звезда {direction}, прыгни к ней", self.fonts[2], DARK, center=(480, 49))
             elif self.state == "play" and self.player.x > TREE_X - 450:
                 panel(surf, (312, 25, 408, 49), radius=14)
                 message = f"Осталось сладостей: {len(self.items)}. Вернись за ними!"
@@ -755,7 +752,7 @@ class Game:
                     self.draw_bubble(surf, words[min(int(self.timer), 3)])
                 else:
                     message = ("Ура! Ёлочка горит! С Новым годом!" if self.state == "win"
-                               else "О нет! Ёлка сгорела...")
+                               else "О нет, моя ёлка, всё пропало...")
                     self.draw_bubble(surf, message)
                     self.draw_result(surf)
             if self.state == "quiz":
